@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Kiln, an evening screening</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+html,body{overflow-x:clip}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0D0807}
+button{cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font:inherit}
+button:focus-visible{outline:3px solid #F3EADB;outline-offset:4px}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px; display: flex; gap: 28px; align-items: center; background: #0D0807; color: #F3EADB; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="width: 380px; flex: none; display: flex; flex-direction: column; gap: 26px">
+<h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-size: 62px; font-weight: 500; line-height: 1.02; overflow-wrap: break-word">Happy birthday, Mom.</h1>
+<p style="margin: 0; color: #BBAD9A">Everyone on the tree recorded a message for you. Click a face to play it.</p>
+<div style="background: #1A1210; color: #F3EADB; border-radius: 14px; border: 1px solid #3A2A22; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="aspect-ratio: 16 / 9; background: #0B0908; border-radius: inherit; display: flex; align-items: center; justify-content: center">
+<button aria-label="Play video" style="width: 60px; height: 60px; border-radius: 50%; border: none; background: #FF6A1A; color: #0D0807"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-weight: 600">[Name] says happy birthday</span>
+<span style="font-size: 14px; color: #BBAD9A; white-space: nowrap"><span id="fam">Eldest's family</span></span>
+</div>
+</div>
+</div>
+<div style="position: relative; width: 760px; height: 640px; flex: none">
+<svg aria-hidden="true" width="760" height="640" viewBox="0 0 760 640" fill="none" stroke="#6B4A33" stroke-width="2" stroke-linecap="round" style="position: absolute; inset: 0">
+<path d="M380 516 C380 400 185 390 120 300"></path>
+<path d="M380 516 C380 380 320 310 300 220"></path>
+<path d="M380 516 C380 400 440 310 460 220"></path>
+<path d="M380 516 C380 380 575 390 640 300"></path>
+<path d="M120 300 Q120 230 60 200"></path>
+<path d="M120 300 Q120 210 170 180"></path>
+<path d="M300 220 Q300 140 250 110"></path>
+<path d="M300 220 Q300 130 350 100"></path>
+<path d="M460 220 Q460 130 430 100"></path>
+<path d="M460 220 Q460 150 530 120"></path>
+<path d="M640 300 Q640 220 600 190"></path>
+<path d="M640 300 Q640 240 700 210"></path>
+<g stroke="none"></g>
+</svg>
+<span style="position: absolute; left: 0; top: 306px; width: 104px; text-align: right; font-size: 14px; color: #BBAD9A">Eldest's family</span>
+<span style="position: absolute; left: 176px; top: 226px; width: 112px; text-align: right; font-size: 14px; color: #BBAD9A">Second's family</span>
+<span style="position: absolute; left: 474px; top: 226px; font-size: 14px; color: #BBAD9A">Youngest's family</span>
+<span style="position: absolute; left: 656px; top: 306px; font-size: 14px; color: #BBAD9A">Your family</span>
+
+<div style="position: absolute; left: 12px; top: 142px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 1, Eldest's family" data-i="0" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 0 2px #FF6A1A, 0 0 36px 6px rgba(255,106,26,0.55)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 122px; top: 122px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 2, Eldest's family" data-i="1" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 202px; top: 52px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 3, Second's family" data-i="2" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 302px; top: 42px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 4, Second's family" data-i="3" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 382px; top: 42px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 5, Youngest's family" data-i="4" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 482px; top: 62px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 6, Youngest's family" data-i="5" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 552px; top: 132px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 7, Your family" data-i="6" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 652px; top: 152px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: rotate(0deg)">
+<button aria-label="Play the video from person 8, Your family" data-i="7" style="width: 56px; height: 56px; border-radius: 50%; background: #2A1D17; border: 1px solid #8A6A50; color: #F3EADB; ; box-shadow: 0 0 22px rgba(255,170,110,0.18)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></button>
+<span style="font-size: 14px; line-height: 1.2">[Name]</span>
+</div>
+
+<div style="position: absolute; left: 320px; top: 512px; width: 120px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 88px; height: 88px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #FF6A1A; color: #0D0807; border: none; border-radius: 50%; box-shadow: 0 0 48px rgba(255,106,26,0.5)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5c1-4.2 4-6 7.5-6s6.5 1.8 7.5 6"></path></svg></div>
+<span style="font-family: 'Bodoni Moda', Didot, serif; font-size: 24px; line-height: 1">Mom</span>
+</div>
+</div>
+</div>
+<script>
+{
+const fams = ["Eldest's family","Eldest's family","Second's family","Second's family","Youngest's family","Youngest's family","Your family","Your family"], on = "0 0 0 2px #FF6A1A, 0 0 36px 6px rgba(255,106,26,0.55)", off = "0 0 22px rgba(255,170,110,0.18)";
+const btns = [...document.querySelectorAll('button[data-i]')];
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(o => o.style.boxShadow = o === b ? on : off);
+  document.getElementById('fam').textContent = fams[b.dataset.i];
+}));
+}
+</script>
+</body>
+</html>
