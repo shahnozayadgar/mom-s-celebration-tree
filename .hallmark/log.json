@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "Index-First",
+  "theme": "garden",
+  "axes": "light/roman-serif/chromatic-green",
+  "hero": "Stage",
+  "nav": "edge bar",
+  "footer": "mast",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "3fb580",
+  "sections": [
+   "Hero",
+   "Index",
+   "Statement",
+   "Footer"
+  ],
+  "signature": "the family tree, every face a message",
+  "waived": [
+   "28b"
+  ],
+  "prompt": "one-page birthday family tree with video messages",
+  "date": "2026-12-16",
+  "mode": "build"
+ }
+]

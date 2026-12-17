@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy birthday, Mom</title>
+<meta name="description" content="A family tree of birthday messages for Mom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var r = document.documentElement; r.classList.add('js');
+  try {
+    var seen = localStorage.getItem('mbt-intro-seen'), replay = /[?&]intro\b/.test(location.search);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (!seen || replay)) {
+      r.classList.add('intro');
+      setTimeout(function () { r.classList.remove('intro'); }, 14000);
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="nav__mark" href="#top">For Mom</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero__in">
+      <h1>Happy birthday, Mom.</h1>
+      <!-- The tree, the balloons and the confetti are drawn by app.js from the list in #family. -->
+      <div class="tree" id="tree" role="group" aria-label="Family tree. Choose a person to play their message."></div>
+      <p class="lead">Everyone on the tree recorded a message for you.</p>
+    </div>
+  </section>
+
+  <!--
+    THE FAMILY LIST. This is the only place you edit people.
+    It is not shown on the page: the tree is drawn from it.
+    (It only appears if scripting is turned off, so the names are never lost.)
+    Each <section class="branch"> is one branch of the tree.
+    Each <li> is one person:
+      data-video  path to their video, for example media/videos/amina.mp4
+      data-photo  path to their photo, for example media/photos/amina.jpg
+    Add or remove <li> items freely; the tree redraws itself.
+  -->
+  <section class="family" id="family">
+    <div class="container">
+      <h2>Everyone, by family</h2>
+
+      <section class="branch" data-tree-label="Eldest’s family">
+        <h3>Eldest sibling’s family</h3>
+        <ul>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+        </ul>
+      </section>
+
+      <section class="branch" data-tree-label="Second’s family">
+        <h3>Second sibling’s family</h3>
+        <ul>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+        </ul>
+      </section>
+
+      <section class="branch" data-tree-label="Youngest’s family">
+        <h3>Youngest sibling’s family</h3>
+        <ul>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+        </ul>
+      </section>
+
+      <section class="branch" data-tree-label="Your family">
+        <h3>Your own family</h3>
+        <ul>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+          <li><button type="button" class="person" data-video="" data-photo=""><span class="person__face" aria-hidden="true"></span><span class="person__name">[Name]</span><span class="person__rel">[relation to Mom]</span><span class="person__play">Play message</span></button></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog class="player" id="player" aria-labelledby="player-name">
+  <div class="player__head">
+    <div>
+      <h2 class="player__name" id="player-name"></h2>
+      <p class="player__family" id="player-family"></p>
+    </div>
+    <button type="button" class="btn" data-close>Close</button>
+  </div>
+  <div class="player__well">
+    <video id="player-video" controls playsinline preload="metadata"></video>
+    <p class="player__empty" id="player-empty" hidden>This message has not been added yet.</p>
+  </div>
+  <div class="player__foot">
+    <button type="button" class="btn" data-prev>Previous</button>
+    <p class="player__count" id="player-count" aria-live="polite"></p>
+    <button type="button" class="btn btn--primary" data-next>Next message</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

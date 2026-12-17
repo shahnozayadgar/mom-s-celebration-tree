@@ -1,0 +1,146 @@
+/* Hallmark · shape: Index-First (swapped from the draw's Bento Grid: one tree and one list, no grid material) · genre: editorial · theme: Garden (deal by request after a three-look comp, seed one-page-mom-birthday-interactive-593e·0d43fce0·2026-12-16·r0) · job: listen · draw: 3fb580
+ * hero: Stage · nav: edge bar · footer: mast · imagery: the product (the family tree, built live); family photos fill the faces · signature: the tree itself, every face a message
+ * axes: light/roman-serif/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, faces are glyphs until the family's photos arrive, so the branches and leaves carry the picture */
+/* Hallmark · waive 28b · the video sits in a closed dialog, below the fold and never the LCP · its poster is set at play time from each person’s photo in app.js */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* page tokens: the bark, the foliage and the party colours (from the family's own palette) */
+:root {
+  --color-bark: #6B4A32;
+  --leaf-1: #7FB069; --leaf-2: #5F8F4E; --leaf-3: #A3C585; --leaf-edge: #4E7A40;
+  --party-1: #D9432F; --party-2: #EFB42B; --party-3: #EE7B30; --party-4: #E88FA6; --party-5: #9CCBE0; --party-6: #7FB069;
+  --balloon-gloss: rgb(255 255 255 / 0.85); --balloon-gloss-soft: rgb(255 255 255 / 0.35); --balloon-gloss-none: rgb(255 255 255 / 0);
+  --balloon-shade: rgb(0 0 0 / 0.22); --balloon-shade-none: rgb(0 0 0 / 0); --balloon-shade-in: rgb(0 0 0 / 0.16); --balloon-light-in: rgb(255 255 255 / 0.22);
+  --balloon-string: #7C8A78;
+}
+
+body { font-variant-numeric: oldstyle-nums; color: var(--color-ink-2); }
+h1, h2, h3 { color: var(--color-ink); }
+
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+
+/* nav */
+.nav { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.nav__mark { font: var(--display-weight) var(--text-lg)/1 var(--font-display); color: var(--color-ink); text-decoration: none; }
+
+/* hero */
+.hero { position: relative; overflow: clip; min-height: calc(100svh - 65px); padding-block: var(--space-lg); }
+.hero__in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); }
+.hero h1 { max-width: none; text-align: center; }
+.hero .lead { text-align: center; }
+.intro .hero h1, .intro .hero .lead { opacity: 0; }
+
+/* the tree */
+.tree { position: relative; container-type: inline-size; aspect-ratio: 760 / 640; width: min(100%, 760px, max(540px, calc((100svh - 280px) * 1.1875))); margin-bottom: var(--space-lg); --face: clamp(40px, 7.37cqw, 56px); --face-mom: clamp(60px, 11.6cqw, 88px); --tree-text: clamp(0.8125rem, 1.85cqw, 0.875rem); }
+html:not(.js) .tree { display: none; }
+.tree__view { position: absolute; inset: 0; transform-origin: 0 0; }
+.tree__view.is-easing { transition: transform var(--dur-short) var(--ease-out); }
+.tree__zoom { position: absolute; inset: 0; transform-origin: 50% 89.8%; }
+.tree { z-index: 1; touch-action: pan-y; }
+.hero.is-zoomed .tree { cursor: grab; touch-action: none; }
+.hero.is-zoomed .tree.is-dragging { cursor: grabbing; }
+.hero h1, .hero .lead { transition: opacity var(--dur-short) var(--ease-out); }
+.hero.is-zoomed h1, .hero.is-zoomed .lead { opacity: 0; }
+.zoomer { position: absolute; right: var(--gutter); bottom: var(--space-lg); z-index: 3; display: flex; gap: var(--space-xs); }
+.zoomer .btn { min-width: 48px; padding: 0 var(--space-md); background: var(--color-paper); }
+.zoomer .btn:hover { background: var(--color-paper-2); }
+.intro .zoomer { visibility: hidden; }
+.tree__zoom > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tree__limb { fill: none; stroke: var(--color-bark); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.tree__limb--trunk { stroke-width: 9; }
+.tree__limb--bough { stroke-width: 5; }
+.tree__leaf { stroke: var(--leaf-edge); stroke-width: 0.6; transform-box: fill-box; transform-origin: 0% 50%; }
+.tree__leaf--1 { fill: var(--leaf-1); } .tree__leaf--2 { fill: var(--leaf-2); } .tree__leaf--3 { fill: var(--leaf-3); }
+.tree__label { position: absolute; transform: translate(-50%, 6px); padding: 0 var(--space-xs); background: var(--color-paper); font-size: var(--tree-text); font-weight: 500; line-height: 1.5; color: var(--color-muted); white-space: nowrap; }
+.tree__label--left { transform: translate(-88%, 6px); } .tree__label--right { transform: translate(-12%, 6px); }
+.tree__node { position: absolute; transform: translate(-50%, calc(var(--face) / -2)); transform-origin: 50% 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs); width: clamp(4rem, 11.6cqw, 5.5rem); padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.tree__face { display: grid; place-items: center; width: var(--face); height: var(--face); overflow: hidden; border: 2px solid var(--color-rule-2); border-radius: 50%; background: var(--color-paper-2); color: var(--color-muted); transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.tree__face img, .person__face img { width: 100%; height: 100%; object-fit: cover; }
+.tree__node:hover .tree__face { border-color: var(--color-accent); transform: scale(1.06); }
+.tree__node:hover, .tree__node:focus-visible { animation: face-sway 500ms var(--ease-out); }
+@keyframes face-sway { 30% { rotate: 4deg; } 65% { rotate: -2deg; } 100% { rotate: 0deg; } }
+.tree__node:active .tree__face { transform: scale(0.98); }
+.tree__node:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-card); }
+.tree__node.is-seen .tree__face { border-color: var(--color-accent); }
+.tree__name { padding: 0 var(--space-2xs); background: var(--color-paper); font-size: var(--tree-text); font-weight: 500; line-height: 1.25; text-align: center; }
+.tree__mom { position: absolute; left: 50%; top: 89.8%; transform: translate(-50%, calc(var(--face-mom) / -2)); display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs); }
+.tree__mom .tree__face { width: var(--face-mom); height: var(--face-mom); border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+.tree__mom .tree__name { font: var(--display-weight) var(--text-xl)/1.1 var(--font-display); color: var(--color-ink); }
+
+/* the party: balloons behind the tree, confetti over it */
+.balloons { position: absolute; inset: 0; pointer-events: none; }
+.balloon { position: absolute; width: 72px; scale: var(--s, 1); transform-origin: 50% 100%; will-change: transform; }
+.balloon__sway { transform-origin: 50% 100%; }
+.balloon__bob { display: flex; flex-direction: column; align-items: center; animation: balloon-bob 5.2s var(--ease-in-out) infinite; animation-delay: var(--bob-delay, 0s); }
+@keyframes balloon-bob { 25% { transform: translate(5px, -11px) rotate(2.5deg); } 50% { transform: translate(0, -3px) rotate(0deg); } 75% { transform: translate(-5px, -10px) rotate(-2.5deg); } }
+.balloon__body { display: block; width: 72px; height: 88px; border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%; background-color: currentColor; background-image: radial-gradient(circle at 30% 26%, var(--balloon-gloss) 0, var(--balloon-gloss-soft) 9%, var(--balloon-gloss-none) 26%), radial-gradient(circle at 68% 78%, var(--balloon-shade) 0, var(--balloon-shade-none) 55%); box-shadow: inset -9px -12px 20px var(--balloon-shade-in), inset 7px 8px 16px var(--balloon-light-in); opacity: 0.95; }
+.balloon__knot { display: block; width: 0; height: 0; margin-top: calc(-1 * var(--space-3xs)); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid currentColor; }
+.balloon svg { width: 20px; height: 120px; overflow: visible; }
+.balloon path { fill: none; stroke: var(--balloon-string); stroke-width: 1.2; }
+.confetti { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+
+/* by family */
+.family { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.js .family { display: none; }
+.family h2 { margin-bottom: var(--space-2xl); }
+.branch { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.branch ul { margin: 0; padding: 0; list-style: none; }
+.branch li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+.person { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); width: 100%; min-height: 72px; padding: var(--space-sm) var(--space-xs); border: 0; background: transparent; color: var(--color-ink); text-align: left; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.person:hover { background: var(--color-paper-3); }
+.person:active { background: var(--color-rule); }
+.person:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.person__face { display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; border-radius: 50%; background: var(--color-paper-3); color: var(--color-muted); }
+.person__name { font: var(--display-weight) var(--text-title)/1.2 var(--font-display); }
+.person__rel { font-size: var(--text-sm); color: var(--color-muted); }
+.person__play { font-size: var(--text-sm); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.person:hover .person__play { text-decoration-color: var(--color-accent); }
+
+/* the player */
+.player { width: min(880px, calc(100% - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md)); padding: var(--space-lg); border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink-2); }
+.player::backdrop { background: color-mix(in oklab, var(--color-ink) 72%, transparent); }
+.player[open] { display: flex; flex-direction: column; gap: var(--space-md); animation: player-in var(--dur-long) var(--ease-out); }
+@keyframes player-in { from { opacity: 0; transform: translateY(12px); } }
+.player__head, .player__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.player__name { font-size: var(--text-2xl); }
+.player__family, .player__count { font-size: var(--text-sm); color: var(--color-muted); }
+.player__well { display: grid; place-items: center; height: min(60dvh, 480px); border-radius: var(--radius-card); background: var(--color-ink); overflow: hidden; }
+.player__well video { width: 100%; height: 100%; object-fit: contain; }
+.player__empty { padding: var(--space-lg); color: var(--color-paper); text-align: center; }
+
+@media (max-width: 60rem) {
+  .branch { grid-template-columns: minmax(0, 1fr); }
+  .branch { gap: var(--space-md); }
+}
+@media (max-width: 40rem) {
+  .tree__name, .tree__label { display: none; }
+  .tree.is-close .tree__name { display: block; }
+  .tree { --face: 44px; }
+  .balloon { scale: calc(var(--s, 1) * 0.6); }
+  .balloon:nth-child(n+5) { display: none; }
+  .tree__mom .tree__name { display: block; }
+  .person { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .person__face { grid-column: 1; grid-row: 1 / span 2; }
+  .person__rel { grid-column: 2; grid-row: 2; }
+  .person__name { grid-column: 2; grid-row: 1; }
+  .person__play { grid-column: 3; grid-row: 1 / span 2; }
+  .player { padding: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player[open] { animation: none; }
+  .btn, .tree__face, .person, .tree__view.is-easing, .hero h1, .hero .lead { transition: none; }
+  .balloon__bob, .tree__node:hover, .tree__node:focus-visible { animation: none; }
+}
